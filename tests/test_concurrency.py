@@ -238,19 +238,30 @@ def audio_slot():
             self.evicted: list[str] = []
 
     rec = Recorder()
-    slot = _ResidentModel("STT", lambda: 0.0, lambda: _record_eviction())
 
-    def _record_eviction() -> None:
-        # The hook also fires when the slot is empty (a no-op release on first
-        # acquire), so only count evictions of a model that was actually there.
-        if slot.loaded_name is not None:
-            rec.evicted.append(slot.loaded_name)
+    def _on_unload() -> None:
+        # _release() runs the hook before clearing the name, so this records
+        # which model was evicted. It must fire only on a real eviction.
+        rec.evicted.append(slot.loaded_name)
+
+    slot = _ResidentModel("STT", lambda: 0.0, _on_unload)
 
     def loader(name: str):
         rec.loads.append(name)
         return object(), None
 
     return slot, rec, loader
+
+
+def test_cold_acquire_does_not_evict(audio_slot):
+    """An empty slot has nothing to evict, so the unload hook must not run."""
+    slot, rec, loader = audio_slot
+
+    with slot.acquire("whisper", lambda: loader("whisper")):
+        pass
+
+    assert rec.evicted == [], "released an empty slot"
+    assert rec.loads == ["whisper"]
 
 
 def test_same_audio_model_runs_in_parallel(audio_slot):

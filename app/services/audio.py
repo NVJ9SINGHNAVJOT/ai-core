@@ -151,7 +151,9 @@ class _ResidentModel:
             while self._name is not None and self._name != name and self._in_flight:
                 self._cond.wait()
             self._cancel_timer()  # after the wait: the drain re-armed it
-            if self._name != name:
+            # Only evict something actually resident: _release() fires the
+            # unload hook, which is not inert.
+            if self._model is not None and self._name != name:
                 self._release()
             if self._model is None:
                 logger.info("Loading %s model '%s' …", self._label, name)
