@@ -137,7 +137,6 @@ flowchart TB
     subgraph patches["app/patches/"]
         direction TB
         pk["mlx_audio_kokoro.py"]
-        pv["mlx_vlm_gemma4.py"]
     end
 
     subgraph shared["app/config.py · app/core/ · app/schemas/"]
@@ -172,11 +171,9 @@ flowchart TB
     cmain --> mm
     cs --> inf
     mcs --> mrs
-    mcs --> pv
 
     inf --> base
     minf --> base
-    minf --> pv
     aud --> pk
     base --> mrs
     mm --> mrs

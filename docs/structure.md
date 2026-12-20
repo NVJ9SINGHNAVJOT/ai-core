@@ -101,14 +101,13 @@ app/
 │
 └── patches/             # runtime monkeypatches for upstream MLX bugs (see PATCHES.md)
     ├── __init__.py          #   re-exports the patch functions — import from here
-    ├── mlx_audio_kokoro.py
-    └── mlx_vlm_gemma4.py
+    └── mlx_audio_kokoro.py
 ```
 
 Every package also has an `__init__.py`. All of them are docstring-only except
-`patches/__init__.py`, which re-exports `patch_interpolate_ceil_drift` and
-`patch_gemma4_shared_kv_load` — callers do `from app.patches import ...`, not
-`from app.patches.mlx_vlm_gemma4 import ...`.
+`patches/__init__.py`, which re-exports `patch_interpolate_ceil_drift` —
+callers do `from app.patches import ...`, not
+`from app.patches.mlx_audio_kokoro import ...`.
 
 ## Nomenclature
 

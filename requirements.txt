@@ -1,10 +1,10 @@
 # Core ML
 mlx-lm>=0.31.3
-mlx-vlm>=0.6.3
+mlx-vlm>=0.7.12
 
 # Audio (STT / TTS)
 mlx-whisper>=0.4.3
-mlx-audio>=0.4.4
+mlx-audio>=0.6.5
 soundfile>=0.14.0
 # Kokoro's misaki front-end can't use its [en] extra on Python 3.13
 # (spacy-curated-transformers has no 3.13 wheels), so the English G2P stack is
